@@ -58,10 +58,12 @@ namespace ClientCRUD.Controllers
         {
             if (ModelState.IsValid)
             {
+                clientModel.DateRegistered = DateTime.SpecifyKind(clientModel.DateRegistered, DateTimeKind.Utc);
                 _context.Add(clientModel);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
             return View(clientModel);
         }
 
@@ -97,6 +99,7 @@ namespace ClientCRUD.Controllers
             {
                 try
                 {
+                    clientModel.DateRegistered = DateTime.SpecifyKind(clientModel.DateRegistered, DateTimeKind.Utc);
                     _context.Update(clientModel);
                     await _context.SaveChangesAsync();
                 }
